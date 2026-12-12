@@ -1,1 +1,2 @@
-import f from'fs';let{MAKEFUN_INPUT_DIR:i='/input',MAKEFUN_OUTPUT_DIR:o='/output'}=process.env,n;f.mkdirSync(o,{recursive:!0});for(n of f.readdirSync(i))if(/\.in$/.test(n))f.writeFileSync(o+'/'+n.slice(0,-2)+'out',(''+f.readFileSync(i+'/'+n)).trim().replace(/\d+\s*|\r|(.)\1*/g,(s,c)=>c?s.length+c:'')+'\n')
+import f from'fs';let{MAKEFUN_INPUT_DIR:i='/input',MAKEFUN_OUTPUT_DIR:o='/output'}=process.env;f.mkdirSync(o,{recursive:!0});f.readdirSync(i).map(n=>/\.in$/.test(n)&&f.writeFileSync(o+'/'+n.slice(0,-2)+'out',(''+f.readFileSync(i+'/'+n)).replace(/\d|\r|(.)\1*/g,(s,c)=>c?s.length+c:'').trim()+`
+`))
